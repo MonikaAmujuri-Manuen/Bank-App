@@ -389,26 +389,28 @@ export const applyLoan = async (req, res) => {
     }
 
     const {
-      loanType,
-      loanAmount,
-      companyId,
-      companyName,
-      location,
-      salary,
-      netHandSalary,
-      fullName,
-      mobile,
-      email,
-      panNumber,
-      aadhaarNumber,
-      address,
-      institutionName,
-      courseName,
-      courseDuration,
-      instituteLocation,
-      courseFee,
-      studyYear,
-    } = req.body;
+  loanType,
+  loanAmount,
+  interestRate,
+  tenure,
+  companyId,
+  companyName,
+  location,
+  salary,
+  netHandSalary,
+  fullName,
+  mobile,
+  email,
+  panNumber,
+  aadhaarNumber,
+  address,
+  institutionName,
+  courseName,
+  courseDuration,
+  instituteLocation,
+  courseFee,
+  studyYear,
+} = req.body;
 
     const loanId = await generateLoanId();
     const files = req.files || {};
@@ -422,12 +424,14 @@ export const applyLoan = async (req, res) => {
       createdByRole: "user",
 
       loanDetails: {
-        loanType,
-        amount: Number(loanAmount),
-        submittedByName: fullName,
-        mobile,
-        email,
-      },
+  loanType,
+  amount: Number(loanAmount),
+  interestRate: Number(interestRate),
+  tenure: Number(tenure),
+  submittedByName: fullName,
+  mobile,
+  email,
+},
 
       employmentDetails: {
         companyId,
@@ -525,6 +529,7 @@ statusHistory: [
     res.status(500).json({ message: "Server error" });
   }
 };
+
 export const updateLoanStatus = async (req, res) => {
   try {
     const { loanId } = req.params;
